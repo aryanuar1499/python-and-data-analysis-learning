@@ -103,7 +103,7 @@ maupun remedial yang menghambat progres pembelajaran.
     - [x] Final Code Review
     - [x] Final Runtime Validation
     - [x] GitHub Documentation
-  - [ ] 01.2.4 — Insertion Order
+  - [x] 01.2.4 — Insertion Order
 - [ ] 01.3 — Perbandingan List dan Dictionary
 
 #### Lesson 02 — Membuat Dictionary (Creating Dictionaries)
@@ -1215,6 +1215,304 @@ validasi, dan analisis data.
 **Status Pembelajaran: Completed**
 
 **Status Dokumentasi dan Publikasi GitHub: In Progress**
+
+## Lesson 01.2.4 — Insertion Order
+
+**Periode Pembelajaran:** 2–5 Desember 2026  
+**Tanggal Dokumentasi:** 6 Desember 2026  
+**File Praktik:** `practice/04_python_dictionaries.py`  
+**Status Pembelajaran:** Completed  
+**Final Integrated Practice:** 96/100
+
+### Tujuan Pembelajaran
+
+- Memahami konsep insertion order pada dictionary.
+- Memahami pengaruh penambahan, pembaruan, penghapusan, dan penyisipan kembali key.
+- Membedakan insertion order dengan sorting order.
+- Mengurutkan key dan value secara ascending dan descending.
+- Mempertahankan integritas data awal selama proses inventory adjustment.
+- Menerapkan operasi dictionary dalam analisis inventory.
+
+### IO01 — Dictionary Insertion Order
+
+Python dictionary mempertahankan urutan penyisipan key (insertion order) sebagai jaminan resmi bahasa Python sejak versi 3.7.
+
+Iterasi dictionary mengikuti urutan ketika key dimasukkan, bukan berdasarkan pengurutan otomatis.
+
+**Konsep yang dipelajari:**
+
+- Dictionary insertion order.
+- Iterasi menggunakan `keys()`, `values()`, dan `items()`.
+- Inisialisasi accumulator.
+- Agregasi jumlah stok inventory.
+
+**Hasil Independent Exercise:**
+
+| Metric | Hasil |
+|---|---:|
+| Warehouse Count | 4 |
+| Total Stock | 700 |
+| Nilai Evaluasi | 94.29/100 |
+
+**Catatan Pembelajaran:** Accumulator harus diinisialisasi sebelum loop agar nilainya tidak diatur ulang pada setiap iterasi.
+
+### IO02 — Addition and Update
+
+Penambahan key baru akan menempatkan key tersebut pada posisi terakhir dictionary.
+
+Pembaruan value pada key yang sudah tersedia tidak mengubah posisi key tersebut dalam insertion order.
+
+### IO03 — Deletion and Reinsertion
+
+Penghapusan key akan menghilangkan pasangan key-value dari dictionary.
+
+Apabila key yang telah dihapus dimasukkan kembali, key tersebut akan menempati posisi terakhir dalam insertion order saat ini.
+
+**Hasil Final Runtime Validation:**
+
+| Product ID | Quantity |
+|---|---:|
+| P001 | 15 |
+| P002 | 20 |
+| P004 | 40 |
+| P003 | 35 |
+
+**Nilai Runtime Evaluation IO02–IO03:** 100/100.
+
+### IO04 — Insertion Order vs Sorting
+
+Insertion order merupakan urutan berdasarkan waktu penyisipan key ke dalam dictionary.
+
+Sorting order merupakan urutan yang dibentuk secara eksplisit berdasarkan kriteria tertentu, seperti key atau value.
+
+#### IO04.1 — Sorting by Keys
+
+Fungsi `sorted()` menghasilkan list baru yang telah diurutkan tanpa mengubah dictionary asli.
+
+Operasi sorting yang dipelajari:
+
+- `sorted(stock)`
+- `sorted(stock.keys())`
+- `sorted(stock, reverse=True)`
+
+**Nilai Runtime Evaluation:** 100/100.
+
+#### IO04.2 — Sorting by Values
+
+Key pada dictionary dapat diurutkan berdasarkan value yang terkait dengan masing-masing key menggunakan parameter `key` pada fungsi `sorted()`.
+
+Operasi sorting yang dipelajari:
+
+- `sorted(stock.values())`
+- `sorted(stock, key=stock.get)`
+- `sorted(stock, key=stock.get, reverse=True)`
+
+**Perbedaan penting:**
+
+- `stock.get` memberikan referensi method yang dapat dipanggil (callable).
+- `stock.get()` mencoba menjalankan method tanpa memberikan argument key yang diperlukan sehingga menghasilkan `TypeError`.
+- `stock.get("P001")` mengembalikan value yang terkait dengan key tersebut, bukan referensi method.
+
+**Hasil Independent Warehouse Exercise:**
+
+| Metric | Hasil |
+|---|---:|
+| Warehouse Count | 5 |
+| Total Stock | 875 |
+| Nilai Evaluasi | 100/100 |
+
+### IO05 — Final Integrated Inventory Practice
+
+Praktik akhir mengintegrasikan berbagai konsep yang telah dipelajari, meliputi operasi dictionary, insertion order, sorting, agregasi stok, pemeliharaan integritas data, dan penyusunan laporan inventory.
+
+#### Initial Inventory
+
+| Product ID | Quantity |
+|---|---:|
+| P004 | 120 |
+| P002 | 75 |
+| P005 | 200 |
+| P001 | 45 |
+| P003 | 150 |
+| **Total** | **590** |
+
+#### Inventory Adjustment
+
+| Operasi | Product ID | Stock Movement | Running Total |
+|---|---|---:|---:|
+| Initial Stock | — | — | 590 |
+| Addition | P006 | +90 | 680 |
+| Update | P002 | +35 | 715 |
+| Deletion | P004 | -120 | 595 |
+| Reinsertion | P004 | +135 | 730 |
+
+#### Final Insertion Order
+
+| Product ID | Quantity |
+|---|---:|
+| P002 | 110 |
+| P005 | 200 |
+| P001 | 45 |
+| P003 | 150 |
+| P006 | 90 |
+| P004 | 135 |
+| **Total** | **730** |
+
+#### Final Inventory Summary
+
+| Metric | Initial | Final | Difference |
+|---|---:|---:|---:|
+| Product Count | 5 | 6 | +1 |
+| Total Stock | 590 | 730 | +140 |
+
+- Persentase pertumbuhan stok: 23,73%.
+- Persentase pertumbuhan jumlah produk: 20%.
+
+Hasil praktik menunjukkan bahwa seluruh operasi inventory adjustment menghasilkan perubahan stok dan insertion order yang sesuai dengan perhitungan matematis.
+
+### Code Review and Optimization
+
+Implementasi kode secara mandiri berhasil mempertahankan dictionary asli dengan menggunakan method `copy()`.
+
+Berdasarkan hasil code review, terdapat beberapa peluang peningkatan efektivitas dan efisiensi kode:
+
+- Menggunakan `values()` apabila proses iterasi hanya membutuhkan value.
+- Menggunakan built-in function `sum()` sebagai alternatif accumulator manual.
+- Menghindari operasi sorting berulang yang tidak diperlukan.
+- Mengambil value berdasarkan key yang telah diurutkan sebelumnya.
+- Menggunakan nama variable yang konsisten dan deskriptif.
+- Membedakan penamaan Stock Difference dengan Product Count Difference.
+- Menampilkan pasangan key-value secara bersamaan dalam laporan hasil sorting.
+
+Implementasi awal telah menghasilkan perhitungan inventory dan pengurutan data yang benar. Namun, laporan sorting belum sepenuhnya menampilkan pasangan key-value sesuai dengan instruksi praktik.
+
+### Additional Practical Knowledge
+
+#### 1. Shallow Copy and Data Preservation
+
+Method `copy()` digunakan untuk membuat dictionary object baru sehingga proses perubahan data dapat dilakukan tanpa memodifikasi dictionary asli pada dataset ini.
+
+Implementasi:
+
+`stock_adjs = stock.copy()`
+
+Method tersebut menghasilkan shallow copy.
+
+Karena seluruh value dalam dataset inventory menggunakan tipe data integer yang bersifat immutable, shallow copy sudah mencukupi untuk mempertahankan integritas data awal selama proses inventory adjustment.
+
+#### 2. Side-by-Side Dictionary Comparison
+
+Pengembangan tambahan dilakukan untuk menampilkan dictionary awal dan dictionary hasil adjustment secara berdampingan.
+
+Implementasi menggunakan:
+
+- Single loop.
+- Dictionary lookup.
+- Method `get()`.
+- Membership operator.
+- Conditional expression.
+- F-string alignment.
+- String multiplication.
+- Implicit string concatenation.
+
+Pendekatan ini memungkinkan perbandingan quantity berdasarkan Product ID yang sama sehingga laporan lebih mudah dibaca dan dianalisis.
+
+**Hasil Side-by-Side Comparison:**
+
+| Original ID | Original Quantity | Adjusted ID | Adjusted Quantity |
+|---|---:|---|---:|
+| P001 | 45 | P001 | 45 |
+| P002 | 75 | P002 | 110 |
+| P003 | 150 | P003 | 150 |
+| P004 | 120 | P004 | 135 |
+| P005 | 200 | P005 | 200 |
+| — | — | P006 | 90 |
+
+Method `get()` digunakan untuk memberikan default value apabila key yang dicari tidak tersedia dalam dictionary.
+
+**Keterbatasan Implementasi:**
+
+Iterasi yang hanya menggunakan dictionary hasil adjustment tidak dapat menampilkan Product ID yang telah dihapus secara permanen dari dictionary tersebut.
+
+Keterbatasan ini tidak memengaruhi hasil pada dataset praktik saat ini karena seluruh Product ID awal masih tersedia setelah proses adjustment.
+
+#### 3. Conditional Expression
+
+Conditional expression diperkenalkan sebagai pengetahuan tambahan untuk menentukan nilai variable berdasarkan kondisi Boolean dalam satu baris kode.
+
+**Struktur dasar:**
+
+`variable = value_if_true if condition else value_if_false`
+
+**Implementasi pada praktik:**
+
+`original_id = product_id if product_id in stock else "-"`
+
+Expression tersebut memeriksa apakah Product ID tersedia sebagai key dalam dictionary awal.
+
+Apabila kondisi bernilai `True`, variable `original_id` menerima nilai `product_id`.
+
+Apabila kondisi bernilai `False`, variable `original_id` menerima string `"-"` sebagai placeholder.
+
+Conditional expression memiliki fungsi yang setara dengan percabangan `if-else` sederhana, tetapi menggunakan penulisan yang lebih ringkas.
+
+### Final Integrated Practice Evaluation
+
+| Kriteria Evaluasi | Nilai |
+|---|---:|
+| Dictionary Creation and Initial Data | 100 |
+| Addition and Update | 100 |
+| Deletion and Reinsertion | 100 |
+| Insertion Order | 100 |
+| Sorting by Keys | 80 |
+| Sorting by Values | 80 |
+| Loop Variable Consistency | 100 |
+| Accumulator and Stock Calculation | 100 |
+| Dictionary Preservation | 100 |
+| Runtime Validation | 100 |
+| **Overall Score** | **96/100** |
+
+**Status Evaluasi:** PASSED.
+
+Pengurangan nilai pada Sorting by Keys dan Sorting by Values disebabkan oleh ketidaklengkapan laporan pasangan key-value, bukan kesalahan algoritma sorting.
+
+Tidak dilakukan remedial tambahan. Kekurangan dan peluang peningkatan kode didokumentasikan tanpa menghambat progres pembelajaran.
+
+### Rekapitulasi Hasil Evaluasi
+
+| Learning Component | Nilai |
+|---|---:|
+| IO01 — Independent Exercise | 94.29/100 |
+| IO02–IO03 — Runtime Evaluation | 100/100 |
+| IO04.1 — Sorting by Keys | 100/100 |
+| IO04.2 — Independent Warehouse Exercise | 100/100 |
+| IO05 — Final Integrated Practice | 96/100 |
+| **Rata-rata Evaluasi** | **98.06/100** |
+
+Rata-rata dihitung menggunakan bobot yang sama untuk lima komponen evaluasi yang tercantum dalam tabel.
+
+### Learning Outcomes
+
+Setelah menyelesaikan materi Insertion Order, kompetensi yang berhasil dicapai meliputi:
+
+- Memahami dan menerapkan konsep dictionary insertion order.
+- Melakukan operasi addition, update, deletion, dan reinsertion.
+- Membedakan insertion order dengan sorting order.
+- Melakukan sorting berdasarkan key dan value.
+- Mempertahankan integritas data inventory awal.
+- Menghitung perubahan jumlah stok dan jumlah produk.
+- Membandingkan kondisi inventory sebelum dan sesudah adjustment.
+- Menyusun laporan dictionary secara berdampingan.
+- Memahami penggunaan conditional expression sederhana.
+- Mengidentifikasi peluang optimasi, efisiensi, dan peningkatan readability kode.
+
+### Kesimpulan
+
+Seluruh tujuan utama pembelajaran Dictionary Insertion Order telah berhasil dicapai melalui pembahasan teori, praktik mandiri, runtime validation, evaluasi, dan code review.
+
+Hasil praktik menunjukkan kemampuan dalam mengintegrasikan berbagai konsep Python Dictionary untuk menyelesaikan permasalahan inventory analysis secara mandiri.
+
+Peluang peningkatan kualitas kode yang telah diidentifikasi akan menjadi catatan untuk pengembangan kompetensi pada materi pembelajaran berikutnya.
 
 
 ## 7. Implementasi Praktis

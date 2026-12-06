@@ -210,15 +210,15 @@ print("Hash:", hash(tuple_c))
 a = (10, 20, 30)
 
 hash_1 = hash(a)
-hash_2 = hash(a)
+hash = hash(a)
 hash_3 = hash(a)
 
 print(hash_1)
-print(hash_2)
+print(hash)
 print(hash_3)
 
-print(hash_1 == hash_2)
-print(hash_2 == hash_3)
+print(hash_1 == hash)
+print(hash == hash_3)
 #---------------------------#
 a = tuple([10, 20, 30])
 b = tuple([10, 20, 30])
@@ -254,17 +254,17 @@ print("Hash Equality:", hash(a) == hash(b))
 product_id = "P001"
 
 hash_1 = hash(product_id)
-hash_2 = hash(product_id)
+hash = hash(product_id)
 hash_3 = hash(product_id)
 
 print("Product ID:", product_id)
 print("Data Type:", type(product_id))
 
 print("Hash 1:", hash_1)
-print("Hash 2:", hash_2)
+print("Hash 2:", hash)
 print("Hash 3:", hash_3)
 
-print("Hash Equality:", hash_1 == hash_2 == hash_3)
+print("Hash Equality:", hash_1 == hash == hash_3)
 '''
 pada praktik di atas menunjukkan bahwa setiap
 hash di jalankan ulang value yang di hasilkan
@@ -591,3 +591,501 @@ for key, value in composite_key_stock.items():
 
 print(f"{'Total Records':<15}: {len(composite_key_stock)}")
 print(f"{'Total Stock':<15}: {sum(composite_key_stock.values())}")
+
+# ==================================================
+# Lesson 01.2.4 - Insertion Order
+# ==================================================
+
+# IO01 - Insertion Order Runtime Experiment
+
+stock = {
+    "P003": 30,
+    "P001": 10,
+    "P002": 20
+}
+
+print("Initial Dictionary:", stock)
+print("Dictionary Keys:", list(stock.keys()))
+print("Dictionary Values:", list(stock.values()))
+
+print("\nInventory Records:")
+
+for product_id, quantity in stock.items():
+    print(product_id, quantity)
+
+# IO01-E1 — Independent Experiment
+warehouse_stock = {
+    "WH003": 150,
+    "WH001": 250,
+    "WH004": 100,
+    "WH002": 200
+}
+
+total_stock = 0
+
+print(f"{'Initial Warehouse':<20}: {warehouse_stock}")
+print(f"{'Warehouse Keys':<20}: {list(warehouse_stock.keys())}")
+print(f"{'Warehouse Value':<20}: {list(warehouse_stock.values())}")
+
+print(f"\n{'Warehouse Record':<20}:")
+
+for warehouse_id, quantity in warehouse_stock.items():
+    print(warehouse_id, quantity)
+    total_stock += quantity
+
+print(f"\n{'Total Stock':<20}: {total_stock}")
+
+# IO02 & IO03 - Dictionary Order Modification
+
+stock = {
+    "P003": 30,
+    "P001": 10,
+    "P002": 20
+}
+
+print(f"{'Initial Dictionary':<25}: {stock}")
+
+# Addition
+stock["P004"] = 40
+
+print(f"{'After Addition':<25}: {stock}")
+
+# Update
+stock["P001"] = 15
+
+print(f"{'After Update':<25}: {stock}")
+
+# Deletion
+del stock["P003"]
+
+print(f"{'After Deletion':<25}: {stock}")
+
+# Reinsertion
+stock["P003"] = 35
+
+print(f"{'After Reinsertion':<25}: {stock}")
+
+# Final Dictionary Order
+print(f"{'Final Keys':<25}: {list(stock.keys())}")
+print(f"{'Final Values':<25}: {list(stock.values())}")
+
+# ==================================================
+# IO04 - Insertion Order vs Sorting
+# ==================================================
+
+# IO04.1 - Sorting by Keys
+
+stock = {
+    "P003": 30,
+    "P001": 10,
+    "P004": 40,
+    "P002": 20
+}
+
+print(f"{'Initial Dictionary':<25}: {stock}")
+print(f"{'Insertion Order':<25}: {list(stock.keys())}")
+
+# Ascending Order
+ascending_keys = sorted(stock)
+
+print(f"{'Ascending Keys':<25}: {ascending_keys}")
+
+# Descending Order
+descending_keys = sorted(stock, reverse=True)
+
+print(f"{'Descending Keys':<25}: {descending_keys}")
+
+# Original Dictionary Validation
+print(f"{'Original Dictionary':<25}: {stock}")
+
+# Data Type Validation
+print(f"{'Original Data Type':<25}: {type(stock)}")
+print(f"{'Sorted Data Type':<25}: {type(ascending_keys)}")# ==================================================
+# IO04 - Insertion Order vs Sorting
+# ==================================================
+
+# IO04.1 - Sorting by Keys
+
+stock = {
+    "P003": 30,
+    "P001": 10,
+    "P004": 40,
+    "P002": 20
+}
+
+print(f"{'Initial Dictionary':<25}: {stock}")
+print(f"{'Insertion Order':<25}: {list(stock.keys())}")
+
+# Ascending Order
+ascending_keys = sorted(stock)
+
+print(f"{'Ascending Keys':<25}: {ascending_keys}")
+
+# Descending Order
+descending_keys = sorted(stock, reverse=True)
+
+print(f"{'Descending Keys':<25}: {descending_keys}")
+
+# Ascending Order
+ascending_value = sorted(stock.values())
+
+print(f"{'Ascending Value':<25}: {ascending_value}")
+
+# Original Dictionary Validation
+print(f"{'Original Dictionary':<25}: {stock}")
+
+# Data Type Validation
+print(f"{'Original Data Type':<25}: {type(stock)}")
+print(f"{'Sorted Data Type':<25}: {type(ascending_keys)}")
+
+# Sorting by key Ascending
+for product_id in sorted(stock):
+    print(product_id, stock[product_id])
+
+# Sorting by key Descending
+for product_id in sorted(stock, reverse=True):
+    print(list((product_id, stock[product_id])))
+
+# Sorting by key use tuple()
+for product_id in sorted(stock):
+    print(tuple((product_id, stock[product_id])))
+
+# IO04.2 — Sorting by Values
+stock = {
+    "P003": 15,
+    "P001": 80,
+    "P004": 25,
+    "P002": 50
+}
+
+print(f"{'Initial Dictionary':<25}: {stock}")
+
+# Original Values
+original_value = list(stock.values())
+
+print(f"{'Original Values':<25}: {original_value}")
+
+# Original Values
+ascending_values = sorted(stock.values())
+ascending_values_list = sorted(list(stock.values()))
+ascending_values_tuple = sorted(tuple(stock.values()))
+descending_values = sorted(stock.values(), reverse=True)
+
+print(f"{'Ascending Values':<25}: {ascending_values}")
+print(f"{'Ascending Values List':<25}: {ascending_values_list}")
+print(f"{'Ascending Values Tuple':<25}: {ascending_values_tuple}") # output tidak berpengaruh
+print(f"{'Descending Values':<25}: {descending_values}")
+
+# Sorting Keys Based on Values
+ascending_keys = sorted(stock, key=stock.get)
+# ascending = sorted(stock, key=stock.get()) # sintaks error
+descending_keys = sorted(stock, key=stock.get, reverse=True)
+
+print(f"{'Ascending Keys by Value':<25}: {ascending_keys}")
+# print(f"{'Ascending by Value':<25}: {ascending}") # TypeError: get expected at least 1 argument, got 0
+print(f"{'Descending Keys by Value':<25}: {descending_keys}")
+
+# Inventory Report
+print("\nInvnetory Report - Ascending:")
+
+for product_id in ascending_keys:
+    print(product_id, stock[product_id])
+
+print("\nInventory report - Descending:")
+
+for product_id in descending_keys:
+    print(product_id, stock[product_id])
+
+# Original Dictionary Validation
+print(f"\n{'Original Dictionary':<25}: {stock}")
+
+# Built-in function callable()
+print(type(stock.get))
+print(type(stock.get("P003"))) #'int' object is not callable
+
+print(callable(stock.get))
+print(callable(stock.get("P003"))) #not callable function
+
+# Independent Coding Experiment
+warehouse_stock = {
+    "WH003": 150,
+    "WH001": 250,
+    "WH005": 175,
+    "WH004": 100,
+    "WH002": 200
+}
+
+total_stock = 0
+
+print(f"{'Intial Dictionary':<25}: {warehouse_stock}")
+# print(f"{'Intial Dictionary with Tuple':<25}: {tuple(warehouse_stock)}")
+
+# Original Keys
+warehouse_stock_keys = list(warehouse_stock.keys())
+
+print(f"{'Original Keys':<25}: {warehouse_stock_keys}")
+
+# Original Values
+warehouse_stock_values = list(warehouse_stock.values())
+
+print(f"{'Original Values':<25}: {warehouse_stock_values}")
+
+# Ascending Values
+ascending_values = sorted(warehouse_stock.values())
+
+print(f"{'Ascending Values':<25}: {ascending_values}")
+
+# Descending Values
+descending_values = sorted(warehouse_stock.values(), reverse=True)
+
+print(f"{'Descending Values':<25}: {descending_values}")
+
+# Ascending Keys by Value
+ascending_keys_value = sorted(warehouse_stock, key=warehouse_stock.get)
+
+print(f"{'Ascending Keys by Value':<25}: {ascending_keys_value}")
+
+# Descending Keys by Value
+descending_keys_value = sorted(warehouse_stock, key=warehouse_stock.get, reverse=True)
+
+print(f"{'Descending Keys by Value':<25}: {descending_keys_value}")
+
+# Warehouse Report
+print("\nWareouse Report - Ascending")
+for warehouse_id in ascending_keys_value:
+    print(warehouse_id, warehouse_stock[warehouse_id])
+
+print("\nWarehouse Report - Descending")
+for warehouse_id in descending_keys_value:
+    print(warehouse_id, warehouse_stock[warehouse_id])
+
+# Total Stock
+print("\nTotal Stock Process")
+for warehouse_id, quantity in warehouse_stock.items():
+    total_stock += quantity
+    # print(f"{warehouse_id, warehouse_stock[warehouse_id], total_stock}")
+    print(f"{warehouse_id, warehouse_stock[warehouse_id]} {'Proses Penjumlahan'} {total_stock}")
+
+print(f"\n{'Total stock':<25}: {total_stock}")
+print(f"\n{'Original Dictionary':<25}: {warehouse_stock}")
+for warehouse_id, quantity in warehouse_stock.items():
+    print(warehouse_id, quantity)
+    # print(warehouse_id, warehouse_stock[warehouse_id]) # Kurang efisien
+
+# ==================================================
+# IO05 - Integrated Inventory Practice
+# IO05-FE01 - Inventory Stock Adjustment & Ranking
+# ==================================================
+stock = {
+    "P004": 120,
+    "P002": 75,
+    "P005": 200,
+    "P001": 45,
+    "P003": 150
+}
+
+stock_adjs = stock.copy()
+total_stock = 0
+after_total_stock = 0
+
+# Initial Inventory
+print("== INITIAL INVENTORY ==")
+print(f"{'Initial Dictionary':<25}: {stock}")
+print(f"{'Original Keys':<25}: {list(stock.keys())}")
+print(f"{'Original Values':<25}: {list(stock.values())}")
+print(f"{'Intial Product Count':<25}: {len(stock)}")
+# for product_id, quantity in stock.items():
+for quantity in stock.values(): # Evaluasi Lebih efisien
+    total_stock += quantity
+print(f"{'Initial Total Stock':<25}: {total_stock}")
+
+# Inventory Adjusment
+print("\n== INVENTORY ADJUSMENT == ")
+stock_adjs["P006"] = 90
+print(f"{'After Addition':<25}: {stock_adjs}")
+stock_adjs["P002"] = 110
+print(f"{'After Update':<25}: {stock_adjs}")
+del stock_adjs["P004"]
+print(f"{'After Deletion':<25}: {stock_adjs}")
+stock_adjs["P004"] = 135
+print(f"{'After Reinsertion':<25}: {stock_adjs}")
+
+# Final Insertion Order
+print("\n== FINAL INSERTION ORDER ==")
+print(f"{'Final Dictionary':<25}: {stock_adjs}")
+print(f"{'Final Keys':<25}: {list(stock_adjs.keys())}")
+print(f"{'Final Values':<25}: {list(stock_adjs.values())}")
+
+# Sorting by Keys
+print("\n== SORTING BY KEYS == ")
+# ascending_key = sorted(stock_adjs.keys())
+ascending_key = sorted(stock_adjs) # dari Evaluasi
+print(f"{'Ascending Report':<20}: {ascending_key}")
+# descending_key = sorted(stock_adjs.keys(), reverse=True)
+descending_key = sorted(stock_adjs, reverse=True) # dari Evaluasi
+print(f"{'Descending Report':<20}: {descending_key}")
+
+# Sorting By Values
+print("\n== SORTING BY VALUES == ")
+ascending_byvalue = sorted(stock_adjs, key=stock_adjs.get)
+print(f"{'Ascending Report':<20}: {ascending_byvalue}")
+# ascending_v = sorted(stock_adjs.values())
+ascending_v = [
+    stock_adjs[product_id]
+    for product_id in ascending_byvalue
+] # Tambahan bentuk sintaks dalam bentuk looping dan mengambil value berdasarkan urutan key
+print(f"{'Ascending Values':<20}: {ascending_v}")
+descending_byvalue = sorted(stock_adjs, key=stock_adjs.get, reverse=True)
+print(f"{'Descending Report':<20}: {descending_byvalue}")
+descending_v = sorted(stock_adjs.values(), reverse=True)
+print(f"{'Descending Value':<20}: {descending_v}")
+
+# Inventory Summary
+before = len(stock)
+after = len(stock_adjs)
+stock_difference = after - before
+print("\n== INVENTORY SUMMARY == ")
+print(f"{'Initial Total Stock':<20}: {list(stock.values())}=> {total_stock}")
+# for product_id, quantity in stock_adjs.items():
+for quantity in stock_adjs.values(): # Evaluasi Lebih Efisien
+    after_total_stock += quantity
+
+print(f"{'Final Total Stock':<20}: {list(stock_adjs.values())}=> {after_total_stock}")
+print(f"{'Stock Difference':<20}: {after_total_stock} - {total_stock} = {after_total_stock - total_stock}")
+# print(f"{'Final Product Count':<20}: {'Before:'} {len(stock)}|{'After:'} {len(stock_adjs)}|{'Stock Difference:'} {len(stock_adjs)-len(stock)}")
+print(f"{'Final Product Count':<20}: {'Before:'} {before} | {'After:'} {after} | {'Stock Difference:'} {stock_difference}")
+
+
+# Dictionary Validation
+print("\n== DICTIONARY VALIDATION == ")
+# # print(f"{'Original Dictionary':<25}: {sorted(stock)}") # Output product_id quantity tidak muncul
+# # print(f"{'Inventory After Adjusment':<25}: {sorted(stock_adjs)}") # Output product_id quantity tidak muncul
+# print("Original Dictionary")
+# for product_id, quantity in sorted(stock.items()):
+#     print(product_id, quantity)
+# print("\nDictionary After Adjusment")
+# # for product_id_2, quantity_2 in stock_adjs.items():
+# #     print(product_id_2, quantity_2)
+# for product_id in ascending_key:
+#     print(product_id, stock_adjs[product_id]) # Sintaks ini lebih efektif
+print(f"\n{'Original Dictionary':<23}{'Adjusted Dictionary'}")
+# print("=" * 43)
+# print(
+#     f"{'=' * 19:<21}"
+#     f"{'=' * 21:>22}"
+# ) # Percobaan 1
+print(f"{'=' * 19:<23}{'=' * 19}") # Output lebih rapih dan sejajar
+
+for product_id in sorted(stock_adjs):
+    original_quantity = stock.get(product_id, "-")
+    adjusted_quantity = stock_adjs.get(product_id, "-")
+
+    # original_id = product_id if product_id in stock else "-" # Conditional Expression
+    # if-else biasa
+    if product_id in stock:
+        original = product_id
+    else:
+        original = '-' # gunakan sintaks if-else biasa agar code mudah di baca
+
+    print(
+        # f"{original_id:<8}{original_quantity:>9}"
+        f"{original:<8}{original_quantity:>9}"
+        f"{'':6}"
+        f"{product_id:<8}{adjusted_quantity:>9}"
+    )
+
+#==================================================================================#
+stock = {
+    "P004": 120,
+    "P002": 75,
+    "P005": 200,
+    "P001": 45,
+    "P003": 150
+}
+
+stock_adjs = stock.copy()
+total_stock = 0
+after_total_stock = 0
+
+# Initial Inventory
+print("== INITIAL INVENTORY ==")
+print(f"{'Initial Dictionary':<25}: {stock}")
+print(f"{'Original Keys':<25}: {list(stock.keys())}")
+print(f"{'Original Values':<25}: {list(stock.values())}")
+print(f"{'Intial Product Count':<25}: {len(stock)}")
+for quantity in stock.values():
+    total_stock += quantity
+print(f"{'Initial Total Stock':<25}: {total_stock}")
+
+# Inventory Adjusment
+print("\n== INVENTORY ADJUSMENT == ")
+stock_adjs["P006"] = 90
+print(f"{'After Addition':<25}: {stock_adjs}")
+stock_adjs["P002"] = 110
+print(f"{'After Update':<25}: {stock_adjs}")
+del stock_adjs["P004"]
+print(f"{'After Deletion':<25}: {stock_adjs}")
+stock_adjs["P004"] = 135
+print(f"{'After Reinsertion':<25}: {stock_adjs}")
+
+# Final Insertion Order
+print("\n== FINAL INSERTION ORDER ==")
+print(f"{'Final Dictionary':<25}: {stock_adjs}")
+print(f"{'Final Keys':<25}: {list(stock_adjs.keys())}")
+print(f"{'Final Values':<25}: {list(stock_adjs.values())}")
+
+# Sorting by Keys
+print("\n== SORTING BY KEYS == ")
+ascending_key = sorted(stock_adjs)
+print(f"{'Ascending Report':<20}: {ascending_key}")
+descending_key = sorted(stock_adjs, reverse=True)
+print(f"{'Descending Report':<20}: {descending_key}")
+
+# Sorting By Values
+print("\n== SORTING BY VALUES == ")
+ascending_byvalue = sorted(stock_adjs, key=stock_adjs.get)
+print(f"{'Ascending Report':<20}: {ascending_byvalue}")
+ascending_v = [
+    stock_adjs[product_id]
+    for product_id in ascending_byvalue
+] 
+print(f"{'Ascending Values':<20}: {ascending_v}")
+descending_byvalue = sorted(stock_adjs, key=stock_adjs.get, reverse=True)
+print(f"{'Descending Report':<20}: {descending_byvalue}")
+descending_v = sorted(stock_adjs.values(), reverse=True)
+print(f"{'Descending Value':<20}: {descending_v}")
+
+# Inventory Summary
+before = len(stock)
+after = len(stock_adjs)
+stock_difference = after - before
+print("\n== INVENTORY SUMMARY == ")
+print(f"{'Initial Total Stock':<20}: {list(stock.values())}=> {total_stock}")
+for quantity in stock_adjs.values():
+    after_total_stock += quantity
+
+print(f"{'Final Total Stock':<20}: {list(stock_adjs.values())}=> {after_total_stock}")
+print(f"{'Stock Difference':<20}: {after_total_stock} - {total_stock} = {after_total_stock - total_stock}")
+print(f"{'Final Product Count':<20}: {'Before:'} {before} | {'After:'} {after} | {'Stock Difference:'} {stock_difference}")
+
+
+# Dictionary Validation
+print("\n== DICTIONARY VALIDATION == ")
+print(f"\n{'Original Dictionary':<23}{'Adjusted Dictionary'}")
+print(f"{'=' * 19:<23}{'=' * 19}")
+
+for product_id in sorted(stock_adjs):
+    original_quantity = stock.get(product_id, "-")
+    adjusted_quantity = stock_adjs.get(product_id, "-")
+
+    if product_id in stock:
+        original = product_id
+    else:
+        original = '-'
+
+    print(
+        f"{original:<8}{original_quantity:>9}"
+        f"{'':6}"
+        f"{product_id:<8}{adjusted_quantity:>9}"
+    )
+#======================================================================================#
