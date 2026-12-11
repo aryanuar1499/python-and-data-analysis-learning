@@ -24,7 +24,7 @@
 - [x] 🔴 WS01.3 — Multiline Strings (Triple Quotes)
 - [x] 🔴 WS01.4 — String as a Sequence
 - [x] 🔴 WS01.5 — String Immutability
-- [ ] 🔴 WS01.6 — Empty Strings
+- [x] 🔴 WS01.6 — Empty Strings
 
 ### WS02 — String Indexing and Slicing
 
@@ -452,7 +452,7 @@ else:
 ```
 untuk menghindari ZerroDivisionError
 
-## WS01.3 — Multiline Strings (Triple Quotes)
+### WS01.3 — Multiline Strings (Triple Quotes)
 - **Definisi of Multiline String**
 Double Quotes dan Single Quotes biasa tidak dapat langsung ditulis melintasi beberapa baris
 ```python
@@ -585,7 +585,7 @@ else:
 ```
 Jika ada ZeroDivisionError maka program masih tetap bisa berjalan
 
-## WS01.4 — String as a Sequence
+### WS01.4 — String as a Sequence
 - **Definision of Sequence**
 Sequence adalah kumpulan elemen yang memiliki urutan tertentu dan dapat diakses berdasarkan posisi atau index
 
@@ -753,7 +753,7 @@ average_string_length = character_count / len(product_identifiers)
 ```
 dari hasil output benar akan tetapi efisiensi kalkulator menjadi perhitungan sebanyak 30 kali, jika code diatas berada di luar outer loop maka akan menjadi kalkulator menghitung secara efisien yaitu melakukan eksekusi sebanyak 5 kali
 
-## WS01.5 — String Immutability
+### WS01.5 — String Immutability
 - **Mutable vs Immutable**
 Dalam python, objek dapat dibedakan berdasarkan kemampuannya untuk mengalami perubahan setelah dibuat
 
@@ -1002,5 +1002,215 @@ length_difference = (
 )
 ```
 
+### WS01.6 — Empty Strings
+- **Definsion of Empty String**
+Empty string merupakan objek bertipe str yang tidak memiliki karakter di dalamnya
+
+Empty String dapat dibuat menggunakan single quotes maupun doble quotes
+
+```python
+string_a = ''
+string_b = ""
+string_c = str()
+
+print(type(string_a))
+print(len(string_a))
+print(string_a == string_b)
+print(string_b == string_c)
+```
+Output
+```text
+<class 'str'>
+0
+True
+True
+```
+Meskipun tidak memiliki karakter, Empty String tetap merupakan objek bertipe `str`.
+
+- **Empty String vs Whitespace String**
+```python
+string_a = ""
+string_b = " "
+string_c = "   "
+string_d = "\n"
+string_e = "\t"
+```
+| String | Length | Empty String |
+| ------ | ------ | ------------ |
+| ""     | 0      | True         |
+| " "    | 1      | False        |
+| "   "  | 3      | False        |
+| "\n"   | 1      | False        |
+| t"     | 1      | False        |
+
+Whitespace String bukan Empty String karena masih memiliki karakter, meskipun karakter tersebut tidak telihat ketika ditampilkan menggunakan `print()`.
+
+Untuk melihat representasi karakter tersebut, bisa menggunakan fungsi `repr()`
+
+- **Empty String vs None**
+Dalam menganalisa data, sering sekali menemukan data yang kosong atau tidak tersedia. Namun, Python membedakan Empty String dengan `None`.
+```python
+data_a = ""
+data_b = None
+
+print(type(data_a))
+print(type(data_b))
+print(data_a == data_b)
+```
+Output
+```text
+<class 'str'>
+<class 'NoneType'>
+False
+```
+| Characteristics | Empty String | None          |
+| --------------- | ------------ | ------------- |
+| Representation  | ""           | None          |
+| Data Type       | str          | NoneType      |
+| Length          | 0            | Not supported |
+| Boolean Value   | False        | False         |
+| String Object   | Yes          | No            |
+| Hashable        | Yes          | Yes           |
+`None` merepresentasikan ketiadaan nilai, sedangkan Empty String merupakan nilai String yang tidak memiliki karakter.
+
+Dalam penggunaan len(None) maka aka menghasilkan TypeError.
+
+- **Truth Value Testing**
+```python
+if converted:
+    character_replacement += 1
+```
+Conditional statement terebut sebenarnya memiliki Truth Value dari String.
+
+perilaku tersebut dapat di pelajari secara lebih spesifik
+```python
+print(bool(""))
+print(bool(" "))
+print(bool("Python"))
+print(bool("0"))
+print(bool("False"))
+print(bool(None))
+```
+Output
+```text
+False
+True
+True
+True
+True
+False
+```
+Setiap String yang memiliki minimal satu karakter akan menghasilkan `True` ketika dikonversikan menjadi Boolean.
+
+- **Empty String Detection**
+Ada tiga pendeketan untuk mendeteksi Empty String
+
+**Method 1 — Value Comparison**
+```python
+value = ""
+
+is_empty = value == ""
+
+print(is_empty)
+```
+**Method 2 — Length Comparison**
+```python
+value = ""
+
+is_empty = len(value) == 0
+
+print(is_empty)
+```
+
+**Method 3 — Logical Operator**
+```python
+value = ""
+
+is_empty = not value
+
+print(is_empty)
+```
+
+**Percobaan Empty String Detection**
+```python
+value_2 = ' '
+is_empty_2 =  len(value_2) is 0
+print(is_empty_2)
+```
+Output
+```text
+<python-input-1>:4: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+False
+```
+
+Dari ketiga Methode diatas pendekatan tersebut tidak selalu dapat saling menggantikan ketika dataset memiliki berbagai tipe data.
+| Object   | value == "" | len(value) == 0 | not value |
+| -------- | ----------- | --------------- | --------- |
+| ""       | True        | True            | True      |
+| " "      | False       | False           | False     |
+| "Python" | False       | False           | False     |
+| None     | False       | TypeError       | True      |
+| 0        | False       | TypeError       | True      |
+| False    | False       | TypeError       | True      |
+| []       | False       | True            | True      |
+
+- **Whitespace Detection**
+Python menyediakan String Method `.strip()` untuk menghilangkan whitespace pada awal dan akhir string.
+```python
+original = "   "
+cleaned = original.strip()
+
+print(repr(original))
+print(repr(cleaned))
+print(len(original))
+print(len(cleaned))
+```
+Output
+```text
+'   '
+''
+3
+0
+```
+Method `.strip()` juga dapat menghilangkan karakter newline dan tab pada awal dan akhir string
+
+untuk mendeteksi String yang hanya berisi whitespace, bisa menggunakan fungsi `.isspace()`
+```python
+print("   ".isspace())
+print("\n".isspace())
+print("\t".isspace())
+print("".isspace())
+print("Python".isspace())
+```
+Output
+```text
+True
+True
+True
+False
+False
+```
+
+#### Practical Implementation
+
+#### Case Study: Customer Master Data Quality Assessment
+Evaluasi Coding
+- Empty Dataset Handling
+```python
+valid_string_percentage_count = valid_count / len(customer_names) * 100
+empty_string_percentage_count = empty_string / len(customer_names) * 100
+whitespace_string_percentage_count = whitespace_count / len(customer_names) * 100
+```
+Jika ada Pembagian dengan 0 maka akan terjadi Error
+```text
+ZeroDivisionError: division by zero
+```
+Maka rubah menjadi conditional statement
+```python
+if total_data > 0:
+    valid_string_percentage = valid_count / total_data * 100
+else:
+    valid_string_percentage = 0
+```
 
 

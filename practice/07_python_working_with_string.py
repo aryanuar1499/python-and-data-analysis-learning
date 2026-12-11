@@ -365,10 +365,111 @@ print(f"{'Tranformation Percentage':<27}: {transformastion_percentage:.2f}%")
 print(f"{'Unchange Percentage':<27}: {unchange_percentage:.2f}%")
 print("-" * 35)
 
+# Practical Implementation
+# Case Study: Customer Master Data Quality Assessment
+customer_names = {
+    "C001": "Andi Pratama",
+    "C002": "",
+    "C003": "   ",
+    "C004": "Budi Santoso",
+    "C005": None,
+    "C006": "\t",
+    "C007": "Dewi Lestari",
+    "C008": "",
+    "C009": "\n",
+    "C010": "  Rina Putri  ",
+    "C011": 12345,
+    "C012": "Fajar Hidayat",
+    "C013": False,
+    "C014": " ",
+    "C015": "Siti Aminah"
+}
+
+customer_name_cleaned = {}
+valid_count = 0
+empty_string = 0
+whitespace_count = 0
+missing_count = 0
+invalid_type = 0
+
+print("=" * 62)
+print("CUSTOMER DATA QUALITY REPORT".center(62))
+print("=" * 62)
+print(
+    f"{'ID':<9} "
+    f"{'Original Value':<20} "
+    f"{'Data Type':<13} "
+    f"{'Classification':<17} "
+)
+print("-" * 62)
+for key, value in customer_names.items():
+    if value is None:
+        missing_count += 1
+        classification = 'Missing Value'
+    elif not isinstance(value, str):
+        invalid_type += 1
+        classification = 'Invalid Type'
+    elif value == "":
+        empty_string += 1
+        classification = 'Empty String'
+    elif value.isspace():
+        whitespace_count += 1
+        classification = 'Whitespace String'
+    else:
+        valid_count += 1
+        classification = 'Valid String'
+        customer_name_cleaned[key] = value.strip()
+    print(
+        f"{key:<9} "
+        f"{repr(value):<20} "
+        f"{type(value).__name__:<13} "
+        f"{classification:<17}"
+    )
+print("-" * 62)
+
+valid_string_percentage_count = valid_count / len(customer_names) * 100
+empty_string_percentage_count = empty_string / len(customer_names) * 100
+whitespace_string_percentage_count = whitespace_count / len(customer_names) * 100
+missing_value_percentage = missing_count / len(customer_names) * 100
+invalid_type_percentage_count = invalid_type/ len(customer_names) * 100
+total_data_issues = empty_string + whitespace_count + missing_count + invalid_type
+data_issue_percentage_count = total_data_issues / len(customer_names) * 100
+data_completness_count = valid_count / len(customer_names) * 100
+total_data_validation = valid_count + total_data_issues == len(customer_names)
+
+print("\nSUMMARY REPORT")
+print("-" * 25)
+print(f"{'Total Data':<20}: {len(customer_names)}")
+print(f"{'Valid String':<20}: {valid_count}")
+print(f"{'Empty String':<20}: {empty_string}")
+print(f"{'Whitespace String':<20}: {whitespace_count}")
+print(f"{'Missing Value':<20}: {missing_count}")
+print(f"{'Invalid Type':<20}: {invalid_type}")
+print("-" * 40)
+print(f"{'Valid String Percentage':<31}: {valid_string_percentage_count:.2f}%")
+print(f"{'Empty String Percentage':<31}: {empty_string_percentage_count:.2f}%")
+print(f"{'Whitespaces String Percentage':<31}: {whitespace_string_percentage_count:.2f}%")
+print(f"{'Missing Value Percentage':<31}: {missing_value_percentage:.2f}%")
+print(f"{'Invalid Type Percentage':<31}: {invalid_type_percentage_count:.2f}%")
+print("-" * 40)
+print(f"{'Total Data Quality Issues':<31}: {total_data_issues}")
+print(f"{'Data Completeness':<31}: {data_completness_count:.2f}%")
+print(f"{'Data Quality Issue Percentage':<31}: {data_issue_percentage_count:.2f}%")
+print(f"{'Total Data Validation':<31}: {total_data_validation}")
+print("-" * 40)
 
 
-
-
+print("-" * 25)
+print("Final Data".center(25))
+print("-" *25)
+print(
+    f"{'ID':<10} "
+    f"{'Names'}"
+)
+print("-" *25)
+for key, value in customer_name_cleaned.items():
+    print(f"{key:<10} {value}")
+print("-" *25)
 
 
 
